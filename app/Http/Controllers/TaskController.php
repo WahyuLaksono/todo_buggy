@@ -15,13 +15,18 @@ class TaskController extends Controller
     }
 
     
-    public function store(Request $request)
-    {
-       
-        Task::create($request->all());
-        return redirect()->route('tasks.index');
-    }
+   public function store(Request $request)
+{
+    $validated = $request->validate([
+        'title' => 'required|string|max:255'
+    ]);
 
+    $task = new Task();
+    $task->title = e($validated['title']); // escape untuk cegah XSS
+    $task->save();
+
+    return redirect()->back()->with('success', 'Task berhasil ditambahkan');
+}
     public function update(Request $request, $id)
     {
         $task = Task::findOrFail($id);
@@ -50,17 +55,13 @@ class TaskController extends Controller
 
    
     public function search(Request $request)
-    {
-        $q = $request->query('q', '');
-        $results = [];
+{
+    $keyword = $request->input('keyword');
 
-        if ($q !== '') {
-            
-            $results = Task::whereRaw("title LIKE '%{$q}%'")
+    $tasks = Task::where('title', 'like', '%' . $keyword . '%')
                 ->orderBy('created_at', 'desc')
                 ->get();
-        }
 
-        return view('tasks.index', ['tasks' => $results, 'q' => $q, 'search' => true]);
-    }
+    return view('tasks.index', compact('tasks'));
+}
 }

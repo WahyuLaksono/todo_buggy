@@ -12,7 +12,7 @@ Route::post('/tasks/{id}', [TaskController::class, 'update'])->name('tasks.updat
  * Intentionally unsafe: destructive action over GET.
  * (Students should refactor to DELETE with CSRF.)
  */
-Route::get('/tasks/delete/{id}', [TaskController::class, 'destroy'])->name('tasks.destroy.get');
+Route::delete('/task/{id}', [TaskController::class, 'destroy'])->name('task.destroy');
 
 // Simple search endpoint (contains intentional SQLi bug via whereRaw)
 Route::get('/search', [TaskController::class, 'search'])->name('tasks.search');

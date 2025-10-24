@@ -55,7 +55,11 @@
                   </form>
 
                   
-                  <a href="{{ route('tasks.destroy.get', $task->id) }}" class="btn btn-sm btn-outline-danger">Delete</a>
+                  <form action="{{ route('task.destroy', $task->id) }}" method="POST" style="display:inline">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" onclick="return confirm('Yakin ingin menghapus?')">Delete</button>
+                  </form>
                 </td>
               </tr>
             @empty
